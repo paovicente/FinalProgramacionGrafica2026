@@ -1,10 +1,7 @@
 fileFormatVersion: 2
-guid: f8c7dffde3d4f734b9aed6a300982bbf
-labels:
-- Tavern
-NativeFormatImporter:
+guid: bd5265e59835d2a4bb735565571d4784
+PrefabImporter:
   externalObjects: {}
-  mainObjectFileID: 100100000
   userData: 
   assetBundleName: 
   assetBundleVariant: 

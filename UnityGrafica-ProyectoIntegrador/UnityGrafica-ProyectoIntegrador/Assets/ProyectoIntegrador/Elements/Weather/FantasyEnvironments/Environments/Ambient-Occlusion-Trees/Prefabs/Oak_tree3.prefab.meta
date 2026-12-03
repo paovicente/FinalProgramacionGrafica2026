@@ -1,10 +1,7 @@
 fileFormatVersion: 2
-guid: deb3021f729059242af2e33c46ab5dfb
-labels:
-- Terrain
-NativeFormatImporter:
+guid: 8e90d88076e6c644a8319a9bdc44b67a
+PrefabImporter:
   externalObjects: {}
-  mainObjectFileID: 100100000
   userData: 
   assetBundleName: 
   assetBundleVariant: 

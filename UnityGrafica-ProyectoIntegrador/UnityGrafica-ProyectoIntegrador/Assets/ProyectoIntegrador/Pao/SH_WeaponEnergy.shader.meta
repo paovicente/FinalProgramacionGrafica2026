@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 820477182231a9743a825a8ab04551ef
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures:
+  - _NormalMap: {fileID: 2800000, guid: 2c5e752668bcc5740a7ded74f3bde6cd, type: 3}
+  - _MainTexture: {fileID: 2800000, guid: e603385ca167c2343903f245e8a4902a, type: 3}
+  - _EmissionMap: {fileID: 2800000, guid: 70b0f4477819b444d8ec728d9a747f2d, type: 3}
+  - _MetallicMap: {fileID: 2800000, guid: d74d32127c050854ca238e06e9a97897, type: 3}
+  - _OcclusionMap: {fileID: 2800000, guid: 5105f00c7344a1f4da73431645e12c6f, type: 3}
+  nonModifiableTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
