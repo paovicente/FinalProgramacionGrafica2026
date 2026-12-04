@@ -1119,6 +1119,10 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 1720fc034c7622447a03846e79865ac6, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 092c5cdb0a0d68d49a04210a1ccf6224, type: 2}
     - target: {fileID: 919132149155446097, guid: 1720fc034c7622447a03846e79865ac6, type: 3}
       propertyPath: m_Name
       value: Green_Gun
