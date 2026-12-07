@@ -60,6 +60,7 @@ Material:
     - _MaxEmission: 8
     - _MinEmission: 0
     - _PulseSpeed: 10
+    - _ShotIntensity: 1
     - _WaveFrequency: 1
     - __dirty: 0
     m_Colors: []
