@@ -22,6 +22,7 @@ public class LaserBeamController : MonoBehaviour
             new Keyframe(1f, 0f)
         );
 
+    private bool impactTriggered;
     private bool isShooting;
     private float elapsedTime;
     private Vector3 originalScale;
@@ -36,6 +37,8 @@ public class LaserBeamController : MonoBehaviour
     {
         elapsedTime = 0f;
         isShooting = true;
+
+        impactTriggered = false;
 
         laserBeam.SetActive(true);
         UpdateBeam(0f);
@@ -72,20 +75,32 @@ public class LaserBeamController : MonoBehaviour
             out RaycastHit hit, maxDistance, impactLayers))
         {
             distance = hit.distance;
+
+            if (!impactTriggered && progress >= 0.15f)
+            {
+                ImpactDecalController impactController = hit.collider.GetComponentInParent<ImpactDecalController>();
+
+                if (impactController != null)
+                {
+                    impactController.PlayImpact(hit.point);
+
+                    impactTriggered = true;
+                }
+            }
         }
 
-        // Actualizar posicion y rotacion.
+        //actualizar posicion y rotacion
         laserBeam.transform.position = origin;
 
         laserBeam.transform.rotation =
             Quaternion.LookRotation(direction);
 
-        // Obtener el grosor segun la curva.
+        //obtener el grosor segun la curva
         float thickness = Mathf.Max(
             0f, thicknessCurve.Evaluate(progress)
         );
 
-        // Animar grosor y ajustar longitud.
+        //animar grosor y ajustar longitud
         laserBeam.transform.localScale = new Vector3(
             originalScale.x * thickness,
             originalScale.y * thickness,
