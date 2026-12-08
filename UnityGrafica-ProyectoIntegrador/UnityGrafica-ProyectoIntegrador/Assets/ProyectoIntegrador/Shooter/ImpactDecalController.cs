@@ -46,6 +46,7 @@ public class ImpactDecalController : MonoBehaviour
 
         propertyBlock.SetFloat(ImpactActiveID, 0f);
         propertyBlock.SetFloat(ImpactHeatID, 0f);
+        propertyBlock.SetFloat(CrackGrowthID, 0f);
 
         wallRenderer.SetPropertyBlock(propertyBlock);
     }
