@@ -57,10 +57,11 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _MaxEmission: 8
+    - _MaxEmission: 1.5
     - _MinEmission: 0
+    - _PulsePhase: 0
     - _PulseSpeed: 10
-    - _ShotIntensity: 1
+    - _ShotIntensity: 0
     - _WaveFrequency: 1
     - __dirty: 0
     m_Colors: []
