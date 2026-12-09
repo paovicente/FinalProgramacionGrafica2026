@@ -33,5 +33,5 @@ Material:
     - _EdgeThickness: 1
     - _SobelAmount: 0.8
     m_Colors:
-    - _EdgeColor: {r: 0.2830189, g: 0.2790139, b: 0.2790139, a: 1}
+    - _EdgeColor: {r: 0.28301886, g: 0.27901387, b: 0.27901387, a: 1}
   m_BuildTextureStacks: []

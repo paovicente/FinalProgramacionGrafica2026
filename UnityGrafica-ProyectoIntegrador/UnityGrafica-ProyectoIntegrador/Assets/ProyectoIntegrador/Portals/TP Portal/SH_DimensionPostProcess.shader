@@ -137,7 +137,7 @@ Shader "SH_DimensionPostProcess"
 }
 /*ASEBEGIN
 Version=18900
-442;73;975;312;107.0714;106.2431;1;False;False
+598;73;879;393;1091.968;218.4435;2.673969;True;False
 Node;AmplifyShaderEditor.ScreenParams;13;-1111.894,436.3319;Inherit;False;0;5;FLOAT4;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
 Node;AmplifyShaderEditor.ComponentMaskNode;14;-924.2928,438.2698;Inherit;False;True;True;False;False;1;0;FLOAT4;0,0,0,0;False;1;FLOAT2;0
 Node;AmplifyShaderEditor.Vector2Node;16;-778.1133,304.9131;Inherit;False;Constant;_Vector0;Vector 0;4;0;Create;True;0;0;0;False;0;False;1,1;0,0;0;3;FLOAT2;0;FLOAT;1;FLOAT;2
@@ -145,8 +145,8 @@ Node;AmplifyShaderEditor.TemplateShaderPropertyNode;1;-531.6371,1.973671;Inherit
 Node;AmplifyShaderEditor.TextureCoordinatesNode;9;-511.1707,323.9019;Inherit;False;0;-1;2;3;2;SAMPLER2D;;False;0;FLOAT2;1,1;False;1;FLOAT2;0,0;False;5;FLOAT2;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
 Node;AmplifyShaderEditor.RangedFloatNode;4;-456.5298,556.2637;Inherit;False;Property;_EdgeThickness;EdgeThickness;0;0;Create;True;0;0;0;False;0;False;1;1;0;0;0;1;FLOAT;0
 Node;AmplifyShaderEditor.SimpleDivideOpNode;15;-587.0543,476.7383;Inherit;False;2;0;FLOAT2;0,0;False;1;FLOAT2;0,0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.RangedFloatNode;5;-44.30609,471.3514;Inherit;False;Property;_EdgeIntensity;EdgeIntensity;1;0;Create;True;0;0;0;False;0;False;2;1.5;0;0;0;1;FLOAT;0
 Node;AmplifyShaderEditor.CustomExpressionNode;8;-73.65348,325.6345;Float;False; float2 d = TexelSize * Thickness@$$float3 weights = float3(0.299, 0.587, 0.114)@$$float tl = dot(tex2D(ScreenTex, UV + d * float2(-1, 1)).rgb, weights)@$float t  = dot(tex2D(ScreenTex, UV + d * float2( 0, 1)).rgb, weights)@$float tr = dot(tex2D(ScreenTex, UV + d * float2( 1, 1)).rgb, weights)@$$float l  = dot(tex2D(ScreenTex, UV + d * float2(-1, 0)).rgb, weights)@$float r  = dot(tex2D(ScreenTex, UV + d * float2( 1, 0)).rgb, weights)@$$float bl = dot(tex2D(ScreenTex, UV + d * float2(-1,-1)).rgb, weights)@$float b  = dot(tex2D(ScreenTex, UV + d * float2( 0,-1)).rgb, weights)@$float br = dot(tex2D(ScreenTex, UV + d * float2( 1,-1)).rgb, weights)@$$float gx = -tl - 2.0*l - bl + tr + 2.0*r + br@$float gy = tl + 2.0*t + tr - bl - 2.0*b - br@$return sqrt(gx * gx + gy * gy)@;1;False;4;False;ScreenTex;SAMPLER2D;;In;;Inherit;False;False;UV;FLOAT2;0,0;In;;Inherit;False;False;TexelSize;FLOAT2;0,0;In;;Inherit;False;False;Thickness;FLOAT;0;In;;Inherit;False;Sobel;True;False;0;4;0;SAMPLER2D;;False;1;FLOAT2;0,0;False;2;FLOAT2;0,0;False;3;FLOAT;0;False;1;FLOAT;0
+Node;AmplifyShaderEditor.RangedFloatNode;5;-44.30609,471.3514;Inherit;False;Property;_EdgeIntensity;EdgeIntensity;1;0;Create;True;0;0;0;False;0;False;2;1.5;0;0;0;1;FLOAT;0
 Node;AmplifyShaderEditor.SimpleMultiplyOpNode;11;188.6905,371.8135;Inherit;False;2;2;0;FLOAT;0;False;1;FLOAT;0;False;1;FLOAT;0
 Node;AmplifyShaderEditor.SamplerNode;2;-88.5,26;Inherit;True;Property;_TextureSample0;Texture Sample 0;0;0;Create;True;0;0;0;False;0;False;-1;None;None;True;0;False;white;Auto;False;Object;-1;Auto;Texture2D;8;0;SAMPLER2D;;False;1;FLOAT2;0,0;False;2;FLOAT;0;False;3;FLOAT2;0,0;False;4;FLOAT2;0,0;False;5;FLOAT;1;False;6;FLOAT;0;False;7;SAMPLERSTATE;;False;5;COLOR;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
 Node;AmplifyShaderEditor.SaturateNode;12;354.1935,381.1727;Inherit;False;1;0;FLOAT;0;False;1;FLOAT;0
@@ -176,4 +176,4 @@ WireConnection;18;1;7;0
 WireConnection;18;2;17;0
 WireConnection;0;0;18;0
 ASEEND*/
-//CHKSM=BF20FABF72D7D0A3F6D10CE7CF124E3CE28F5422
+//CHKSM=4E0AC950C7C57BDB277EDC7C1F19F913D5F84B2E
