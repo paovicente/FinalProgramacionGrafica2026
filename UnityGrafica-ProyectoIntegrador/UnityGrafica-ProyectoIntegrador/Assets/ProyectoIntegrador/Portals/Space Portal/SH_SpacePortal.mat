@@ -23,6 +23,10 @@ Material:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
+    - _NearStarsTexture:
+        m_Texture: {fileID: 2800000, guid: 43108e619205c004c8ddbea25c1cfd81, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _NebulaTexture:
         m_Texture: {fileID: 2800000, guid: 4e9a195df44181a428ee06425f1f7d12, type: 3}
         m_Scale: {x: 1, y: 1}
@@ -33,6 +37,9 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _NearStarsIntensity: 0.8
+    - _NearStarsParallax: 2
+    - _NearStarsTiling: 1
     - _NebulaIntensity: 0.5
     - _NebulaSpeed: 0.15
     - _NebulaTiling: 0.3
