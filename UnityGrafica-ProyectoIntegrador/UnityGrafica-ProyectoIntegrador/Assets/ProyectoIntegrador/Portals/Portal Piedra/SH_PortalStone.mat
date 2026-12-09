@@ -13,7 +13,7 @@ Material:
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
   m_InvalidKeywords: []
-  m_LightmapFlags: 4
+  m_LightmapFlags: 0
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
@@ -25,6 +25,18 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
+    - _ContactWidth: 0.2
+    - _EnergyIntensity: 0.5
+    - _FresnelPower: 3
+    - _InnerRadius: 0.7
+    - _OuterRadius: 1.2
+    - _PulseSpeed: 2
+    - _StoneMetallic: 0
+    - _StoneSmoothness: 0.15
     - __dirty: 0
-    m_Colors: []
+    m_Colors:
+    - _EnergyCenter: {r: -0.3911351, g: 2.41, b: -4.0366, a: 0}
+    - _EnergyScale: {r: 1, g: 0.5, b: 1, a: 0}
+    - _PortalHalfSize: {r: 1.25, g: 1.75, b: 0.01, a: 0}
+    - _StoneColor: {r: 0.33333328, g: 0.3686274, b: 0.39999995, a: 0}
   m_BuildTextureStacks: []
