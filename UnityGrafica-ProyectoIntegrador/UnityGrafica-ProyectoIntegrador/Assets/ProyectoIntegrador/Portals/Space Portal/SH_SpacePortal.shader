@@ -14,6 +14,10 @@ Shader "SH_SpacePortal"
 		_ParallaxStrength("ParallaxStrength", Float) = 0
 		_PortalInnerRadius("PortalInnerRadius", Float) = 0.35
 		_PortalOuterRadius("PortalOuterRadius", Float) = 0.35
+		_NearStarsTexture("NearStarsTexture", 2D) = "white" {}
+		_NearStarsTiling("NearStarsTiling", Float) = 0
+		_NearStarsParallax("NearStarsParallax", Float) = 2
+		_NearStarsIntensity("NearStarsIntensity", Float) = 0.8
 
 	}
 	
@@ -90,6 +94,10 @@ Shader "SH_SpacePortal"
 			uniform float _ParallaxStrength;
 			uniform float _NebulaTiling;
 			uniform float _NebulaIntensity;
+			uniform sampler2D _NearStarsTexture;
+			uniform float _NearStarsTiling;
+			uniform float _NearStarsParallax;
+			uniform float _NearStarsIntensity;
 			uniform float _PortalInnerRadius;
 			uniform float _PortalOuterRadius;
 
@@ -166,10 +174,11 @@ Shader "SH_SpacePortal"
 				float2 WorldUV13 = ( (WorldPosition).xy * _NebulaTiling );
 				float2 panner27 = ( _Time.y * ( _NebulaDirection * _NebulaSpeed ) + ( (tangentToWorldDir40).xy + WorldUV13 ));
 				float4 NebulaLayer20 = ( tex2D( _NebulaTexture, panner27 ) * _NebulaIntensity );
+				float4 NearStarsLayer67 = ( tex2D( _NearStarsTexture, ( ( ScreenUV7 * _NearStarsTiling ) + ( ParallaxOffset36 * _NearStarsParallax ) ) ) * _NearStarsIntensity );
 				float2 texCoord2 = i.ase_texcoord5.xy * float2( 1,1 ) + float2( 0,0 );
 				float smoothstepResult50 = smoothstep( _PortalInnerRadius , _PortalOuterRadius , length( ( texCoord2 - float2( 0.5,0.5 ) ) ));
 				float PortalMask52 = ( 1.0 - smoothstepResult50 );
-				float4 appendResult56 = (float4((( tex2D( _StarfieldTexture, ( ScreenUV7 * _StarfieldTiling ) ) + NebulaLayer20 )).rgb , PortalMask52));
+				float4 appendResult56 = (float4((( ( tex2D( _StarfieldTexture, ( ScreenUV7 * _StarfieldTiling ) ) + NebulaLayer20 ) + NearStarsLayer67 )).rgb , PortalMask52));
 				
 				
 				finalColor = appendResult56;
@@ -184,7 +193,7 @@ Shader "SH_SpacePortal"
 }
 /*ASEBEGIN
 Version=18900
-442;73;975;473;952.1673;468.1003;3.023125;False;False
+442;73;975;454;-122.1447;-2.860006;1.356218;False;False
 Node;AmplifyShaderEditor.CommentaryNode;37;-1781.774,693.6712;Inherit;False;1262.755;289.5421;parallax de la nebulosa;8;31;29;30;33;32;35;34;36;;1,1,1,1;0;0
 Node;AmplifyShaderEditor.ViewDirInputsCoordNode;29;-1731.774,743.6712;Inherit;False;Tangent;False;0;4;FLOAT3;0;FLOAT;1;FLOAT;2;FLOAT;3
 Node;AmplifyShaderEditor.ComponentMaskNode;31;-1502.703,862.2133;Inherit;False;False;False;True;False;1;0;FLOAT3;0,0,0;False;1;FLOAT;0
@@ -194,52 +203,66 @@ Node;AmplifyShaderEditor.SimpleDivideOpNode;33;-1136.703,768.2133;Inherit;False;
 Node;AmplifyShaderEditor.RangedFloatNode;34;-1134.703,866.2133;Inherit;False;Property;_ParallaxStrength;ParallaxStrength;7;0;Create;True;0;0;0;False;0;False;0;0.05;0;0;0;1;FLOAT;0
 Node;AmplifyShaderEditor.SimpleMultiplyOpNode;35;-893.7026,761.2133;Inherit;False;2;2;0;FLOAT2;0,0;False;1;FLOAT;0;False;1;FLOAT2;0
 Node;AmplifyShaderEditor.CommentaryNode;15;-2466.473,87.96867;Inherit;False;1921.259;573.7222;para la nebulosa;21;38;39;40;41;42;43;20;19;18;16;27;28;25;13;23;24;26;12;10;11;9;;1,1,1,1;0;0
-Node;AmplifyShaderEditor.RegisterLocalVarNode;36;-743.0188,758.5248;Inherit;False;ParallaxOffset;-1;True;1;0;FLOAT2;0,0;False;1;FLOAT2;0
 Node;AmplifyShaderEditor.WorldPosInputsNode;9;-1318.114,152.5739;Inherit;False;0;4;FLOAT3;0;FLOAT;1;FLOAT;2;FLOAT;3
-Node;AmplifyShaderEditor.RangedFloatNode;11;-1086.116,222.4035;Inherit;False;Property;_NebulaTiling;NebulaTiling;2;0;Create;True;0;0;0;False;0;False;0.3;0.3;0;0;0;1;FLOAT;0
-Node;AmplifyShaderEditor.ComponentMaskNode;10;-1130.49,142.389;Inherit;False;True;True;False;False;1;0;FLOAT3;0,0,0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.RegisterLocalVarNode;36;-743.0188,758.5248;Inherit;False;ParallaxOffset;-1;True;1;0;FLOAT2;0,0;False;1;FLOAT2;0
 Node;AmplifyShaderEditor.GetLocalVarNode;38;-2446.186,179.7727;Inherit;False;36;ParallaxOffset;1;0;OBJECT;;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.ComponentMaskNode;10;-1130.49,142.389;Inherit;False;True;True;False;False;1;0;FLOAT3;0,0,0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.CommentaryNode;14;-1246.059,-205.9303;Inherit;False;673.6741;262;para el cielo estrellado, al mover la camara se puede ver distintas partes de la textura;3;5;6;7;;1,1,1,1;0;0
+Node;AmplifyShaderEditor.RangedFloatNode;11;-1086.116,222.4035;Inherit;False;Property;_NebulaTiling;NebulaTiling;2;0;Create;True;0;0;0;False;0;False;0.3;0.3;0;0;0;1;FLOAT;0
+Node;AmplifyShaderEditor.ScreenPosInputsNode;5;-1196.059,-155.9303;Float;False;0;False;0;5;FLOAT4;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
 Node;AmplifyShaderEditor.SimpleMultiplyOpNode;12;-901.5302,137.9686;Inherit;False;2;2;0;FLOAT2;0,0;False;1;FLOAT;0;False;1;FLOAT2;0
 Node;AmplifyShaderEditor.DynamicAppendNode;39;-2238.686,179.7299;Inherit;False;FLOAT3;4;0;FLOAT2;0,0;False;1;FLOAT;0;False;2;FLOAT;0;False;3;FLOAT;0;False;1;FLOAT3;0
 Node;AmplifyShaderEditor.RegisterLocalVarNode;13;-753.2158,140.8115;Inherit;False;WorldUV;-1;True;1;0;FLOAT2;0,0;False;1;FLOAT2;0
 Node;AmplifyShaderEditor.TransformDirectionNode;40;-2089.709,185.3111;Inherit;False;Tangent;World;False;Fast;False;1;0;FLOAT3;0,0,0;False;4;FLOAT3;0;FLOAT;1;FLOAT;2;FLOAT;3
-Node;AmplifyShaderEditor.CommentaryNode;14;-1246.059,-205.9303;Inherit;False;673.6741;262;para el cielo estrellado, al mover la camara se puede ver distintas partes de la textura;3;5;6;7;;1,1,1,1;0;0
-Node;AmplifyShaderEditor.GetLocalVarNode;42;-1851.122,292.5908;Inherit;False;13;WorldUV;1;0;OBJECT;;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.Vector2Node;23;-1870.03,369.1251;Inherit;False;Property;_NebulaDirection;NebulaDirection;5;0;Create;True;0;0;0;False;0;False;0.1,0.05;0.1,0.05;0;3;FLOAT2;0;FLOAT;1;FLOAT;2
-Node;AmplifyShaderEditor.SimpleTimeNode;26;-1868.33,581.7996;Inherit;False;1;0;FLOAT;1;False;1;FLOAT;0
-Node;AmplifyShaderEditor.ComponentMaskNode;41;-1855.122,198.5902;Inherit;False;True;True;False;True;1;0;FLOAT3;0,0,0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.ComponentMaskNode;6;-991.8423,-142.2686;Inherit;False;True;True;False;False;1;0;FLOAT4;0,0,0,0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.RegisterLocalVarNode;7;-796.3854,-143.8895;Inherit;False;ScreenUV;-1;True;1;0;FLOAT2;0,0;False;1;FLOAT2;0
 Node;AmplifyShaderEditor.RangedFloatNode;24;-1864.642,502.5442;Inherit;False;Property;_NebulaSpeed;NebulaSpeed;6;0;Create;True;0;0;0;False;0;False;0.15;0.15;0;0;0;1;FLOAT;0
-Node;AmplifyShaderEditor.CommentaryNode;53;-376.6993,618.4663;Inherit;False;1118.766;466.9449;para hacer el portal mas circular;9;52;51;49;48;50;47;2;46;45;;1,1,1,1;0;0
+Node;AmplifyShaderEditor.CommentaryNode;68;-1608.683,-730.5862;Inherit;False;1539.435;451.5579;estrellas cercanas;11;61;62;58;63;64;65;57;60;66;67;59;;1,1,1,1;0;0
+Node;AmplifyShaderEditor.SimpleTimeNode;26;-1868.33,581.7996;Inherit;False;1;0;FLOAT;1;False;1;FLOAT;0
+Node;AmplifyShaderEditor.Vector2Node;23;-1870.03,369.1251;Inherit;False;Property;_NebulaDirection;NebulaDirection;5;0;Create;True;0;0;0;False;0;False;0.1,0.05;0.1,0.05;0;3;FLOAT2;0;FLOAT;1;FLOAT;2
+Node;AmplifyShaderEditor.GetLocalVarNode;42;-1851.122,292.5908;Inherit;False;13;WorldUV;1;0;OBJECT;;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.ComponentMaskNode;41;-1855.122,198.5902;Inherit;False;True;True;False;True;1;0;FLOAT3;0,0,0;False;1;FLOAT2;0
 Node;AmplifyShaderEditor.WireNode;28;-1607.591,580.2087;Inherit;False;1;0;FLOAT;0;False;1;FLOAT;0
 Node;AmplifyShaderEditor.SimpleAddOpNode;43;-1632.48,276.211;Inherit;False;2;2;0;FLOAT2;0,0;False;1;FLOAT2;0,0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.ScreenPosInputsNode;5;-1196.059,-155.9303;Float;False;0;False;0;5;FLOAT4;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
 Node;AmplifyShaderEditor.SimpleMultiplyOpNode;25;-1645.892,383.7859;Inherit;False;2;2;0;FLOAT2;0,0;False;1;FLOAT;0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.TextureCoordinatesNode;2;-326.6993,668.4663;Inherit;False;0;-1;2;3;2;SAMPLER2D;;False;0;FLOAT2;1,1;False;1;FLOAT2;0,0;False;5;FLOAT2;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
-Node;AmplifyShaderEditor.ComponentMaskNode;6;-991.8423,-142.2686;Inherit;False;True;True;False;False;1;0;FLOAT4;0,0,0,0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.RangedFloatNode;59;-1498.84,-395.0283;Inherit;False;Property;_NearStarsParallax;NearStarsParallax;12;0;Create;True;0;0;0;False;0;False;2;2;0;0;0;1;FLOAT;0
+Node;AmplifyShaderEditor.GetLocalVarNode;63;-1537.136,-507.8163;Inherit;False;36;ParallaxOffset;1;0;OBJECT;;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.RangedFloatNode;58;-1558.683,-590.8336;Inherit;False;Property;_NearStarsTiling;NearStarsTiling;11;0;Create;True;0;0;0;False;0;False;0;1;0;0;0;1;FLOAT;0
+Node;AmplifyShaderEditor.GetLocalVarNode;61;-1536.343,-679.5862;Inherit;False;7;ScreenUV;1;0;OBJECT;;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.CommentaryNode;53;-376.6993,618.4663;Inherit;False;1118.766;466.9449;para hacer el portal mas circular;9;52;51;49;48;50;47;2;46;45;;1,1,1,1;0;0
 Node;AmplifyShaderEditor.PannerNode;27;-1461.446,410.3343;Inherit;False;3;0;FLOAT2;0,0;False;2;FLOAT2;0,0;False;1;FLOAT;1;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.Vector2Node;45;-283.8915,814.2753;Inherit;False;Constant;_Vector0;Vector 0;8;0;Create;True;0;0;0;False;0;False;0.5,0.5;0,0;0;3;FLOAT2;0;FLOAT;1;FLOAT;2
+Node;AmplifyShaderEditor.SimpleMultiplyOpNode;64;-1236.157,-496.0718;Inherit;False;2;2;0;FLOAT2;0,0;False;1;FLOAT;0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.SimpleMultiplyOpNode;62;-1343.344,-680.5862;Inherit;False;2;2;0;FLOAT2;0,0;False;1;FLOAT;0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.SimpleAddOpNode;65;-1094.013,-655.3998;Inherit;False;2;2;0;FLOAT2;0,0;False;1;FLOAT2;0,0;False;1;FLOAT2;0
 Node;AmplifyShaderEditor.RangedFloatNode;18;-1154.889,563.6752;Inherit;False;Property;_NebulaIntensity;NebulaIntensity;4;0;Create;True;0;0;0;False;0;False;0.5;0.5;0;0;0;1;FLOAT;0
+Node;AmplifyShaderEditor.TextureCoordinatesNode;2;-326.6993,668.4663;Inherit;False;0;-1;2;3;2;SAMPLER2D;;False;0;FLOAT2;1,1;False;1;FLOAT2;0,0;False;5;FLOAT2;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
+Node;AmplifyShaderEditor.Vector2Node;45;-283.8915,814.2753;Inherit;False;Constant;_Vector0;Vector 0;8;0;Create;True;0;0;0;False;0;False;0.5,0.5;0,0;0;3;FLOAT2;0;FLOAT;1;FLOAT;2
 Node;AmplifyShaderEditor.SamplerNode;16;-1251.579,371.6988;Inherit;True;Property;_NebulaTexture;NebulaTexture;3;0;Create;True;0;0;0;False;0;False;-1;None;4e9a195df44181a428ee06425f1f7d12;True;0;False;white;Auto;False;Object;-1;Auto;Texture2D;8;0;SAMPLER2D;;False;1;FLOAT2;0,0;False;2;FLOAT;0;False;3;FLOAT2;0,0;False;4;FLOAT2;0,0;False;5;FLOAT;1;False;6;FLOAT;0;False;7;SAMPLERSTATE;;False;5;COLOR;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
-Node;AmplifyShaderEditor.RegisterLocalVarNode;7;-796.3854,-143.8895;Inherit;False;ScreenUV;-1;True;1;0;FLOAT2;0,0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.SimpleSubtractOpNode;46;-48.48938,833.3265;Inherit;False;2;0;FLOAT2;0,0;False;1;FLOAT2;0,0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.RangedFloatNode;48;-55.58557,933.6642;Inherit;False;Property;_PortalInnerRadius;PortalInnerRadius;8;0;Create;True;0;0;0;False;0;False;0.35;0.35;0;0;0;1;FLOAT;0
-Node;AmplifyShaderEditor.RangedFloatNode;49;-58.58557,1005.664;Inherit;False;Property;_PortalOuterRadius;PortalOuterRadius;9;0;Create;True;0;0;0;False;0;False;0.35;0.5;0;0;0;1;FLOAT;0
-Node;AmplifyShaderEditor.RangedFloatNode;3;-340.3684,274.0141;Inherit;False;Property;_StarfieldTiling;StarfieldTiling;1;0;Create;True;0;0;0;False;0;False;0;1;0;0;0;1;FLOAT;0
 Node;AmplifyShaderEditor.SimpleMultiplyOpNode;19;-916.8209,407.7444;Inherit;False;2;2;0;COLOR;0,0,0,0;False;1;FLOAT;0;False;1;COLOR;0
+Node;AmplifyShaderEditor.RangedFloatNode;60;-883.8051,-464.5504;Inherit;False;Property;_NearStarsIntensity;NearStarsIntensity;13;0;Create;True;0;0;0;False;0;False;0.8;0.8;0;0;0;1;FLOAT;0
+Node;AmplifyShaderEditor.SamplerNode;57;-955.2676,-659.3578;Inherit;True;Property;_NearStarsTexture;NearStarsTexture;10;0;Create;True;0;0;0;False;0;False;-1;None;43108e619205c004c8ddbea25c1cfd81;True;0;False;white;Auto;False;Object;-1;Auto;Texture2D;8;0;SAMPLER2D;;False;1;FLOAT2;0,0;False;2;FLOAT;0;False;3;FLOAT2;0,0;False;4;FLOAT2;0,0;False;5;FLOAT;1;False;6;FLOAT;0;False;7;SAMPLERSTATE;;False;5;COLOR;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
+Node;AmplifyShaderEditor.RangedFloatNode;3;-340.3684,274.0141;Inherit;False;Property;_StarfieldTiling;StarfieldTiling;1;0;Create;True;0;0;0;False;0;False;0;1;0;0;0;1;FLOAT;0
+Node;AmplifyShaderEditor.SimpleSubtractOpNode;46;-48.48938,833.3265;Inherit;False;2;0;FLOAT2;0,0;False;1;FLOAT2;0,0;False;1;FLOAT2;0
 Node;AmplifyShaderEditor.GetLocalVarNode;8;-342.2054,160.8979;Inherit;False;7;ScreenUV;1;0;OBJECT;;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.LengthOpNode;47;90.41443,841.6642;Inherit;False;1;0;FLOAT2;0,0;False;1;FLOAT;0
 Node;AmplifyShaderEditor.RegisterLocalVarNode;20;-749.0176,400.5577;Inherit;False;NebulaLayer;-1;True;1;0;COLOR;0,0,0,0;False;1;COLOR;0
-Node;AmplifyShaderEditor.SmoothstepOpNode;50;229.4144,832.6642;Inherit;False;3;0;FLOAT;0;False;1;FLOAT;0;False;2;FLOAT;1;False;1;FLOAT;0
+Node;AmplifyShaderEditor.RangedFloatNode;49;-58.58557,1005.664;Inherit;False;Property;_PortalOuterRadius;PortalOuterRadius;9;0;Create;True;0;0;0;False;0;False;0.35;0.55;0;0;0;1;FLOAT;0
+Node;AmplifyShaderEditor.RangedFloatNode;48;-55.58557,933.6642;Inherit;False;Property;_PortalInnerRadius;PortalInnerRadius;8;0;Create;True;0;0;0;False;0;False;0.35;0.35;0;0;0;1;FLOAT;0
 Node;AmplifyShaderEditor.SimpleMultiplyOpNode;4;-126.3684,171.0141;Inherit;False;2;2;0;FLOAT2;0,0;False;1;FLOAT;0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.LengthOpNode;47;90.41443,841.6642;Inherit;False;1;0;FLOAT2;0,0;False;1;FLOAT;0
+Node;AmplifyShaderEditor.SimpleMultiplyOpNode;66;-573.8544,-592.9182;Inherit;False;2;2;0;COLOR;0,0,0,0;False;1;FLOAT;0;False;1;COLOR;0
 Node;AmplifyShaderEditor.SamplerNode;1;14.63159,165.0141;Inherit;True;Property;_StarfieldTexture;StarfieldTexture;0;0;Create;True;0;0;0;False;0;False;-1;None;6623110fa57ab0a4d9086ad22a4a008f;True;0;False;white;Auto;False;Object;-1;Auto;Texture2D;8;0;SAMPLER2D;;False;1;FLOAT2;0,0;False;2;FLOAT;0;False;3;FLOAT2;0,0;False;4;FLOAT2;0,0;False;5;FLOAT;1;False;6;FLOAT;0;False;7;SAMPLERSTATE;;False;5;COLOR;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
+Node;AmplifyShaderEditor.RegisterLocalVarNode;67;-294.2484,-527.3126;Inherit;False;NearStarsLayer;-1;True;1;0;COLOR;0,0,0,0;False;1;COLOR;0
+Node;AmplifyShaderEditor.SmoothstepOpNode;50;229.4144,832.6642;Inherit;False;3;0;FLOAT;0;False;1;FLOAT;0;False;2;FLOAT;1;False;1;FLOAT;0
 Node;AmplifyShaderEditor.GetLocalVarNode;22;161.1543,366.0633;Inherit;False;20;NebulaLayer;1;0;OBJECT;;False;1;COLOR;0
+Node;AmplifyShaderEditor.GetLocalVarNode;70;404.1652,367.4287;Inherit;False;67;NearStarsLayer;1;0;OBJECT;;False;1;COLOR;0
 Node;AmplifyShaderEditor.OneMinusNode;51;391.4144,841.6642;Inherit;False;1;0;FLOAT;0;False;1;FLOAT;0
-Node;AmplifyShaderEditor.RegisterLocalVarNode;52;547.4144,848.6642;Inherit;False;PortalMask;-1;True;1;0;FLOAT;0;False;1;FLOAT;0
 Node;AmplifyShaderEditor.SimpleAddOpNode;21;435.6719,202.6367;Inherit;False;2;2;0;COLOR;0,0,0,0;False;1;COLOR;0,0,0,0;False;1;COLOR;0
-Node;AmplifyShaderEditor.ComponentMaskNode;55;565.2098,45.7121;Inherit;False;True;True;True;False;1;0;COLOR;0,0,0,0;False;1;FLOAT3;0
-Node;AmplifyShaderEditor.GetLocalVarNode;54;514.9789,313.0788;Inherit;False;52;PortalMask;1;0;OBJECT;;False;1;FLOAT;0
-Node;AmplifyShaderEditor.DynamicAppendNode;56;804.2554,129.0721;Inherit;False;FLOAT4;4;0;FLOAT3;0,0,0;False;1;FLOAT;0;False;2;FLOAT;0;False;3;FLOAT;0;False;1;FLOAT4;0
-Node;AmplifyShaderEditor.TemplateMultiPassMasterNode;0;966.3755,165.193;Float;False;True;-1;2;ASEMaterialInspector;100;1;SH_SpacePortal;0770190933193b94aaa3065e307002fa;True;Unlit;0;0;Unlit;2;True;True;2;5;False;-1;10;False;-1;0;1;False;-1;0;False;-1;True;0;False;-1;0;False;-1;False;False;False;False;False;False;False;False;False;True;0;False;-1;True;True;2;False;-1;False;True;True;True;True;True;0;False;-1;False;False;False;False;False;False;False;True;False;255;False;-1;255;False;-1;255;False;-1;7;False;-1;1;False;-1;1;False;-1;1;False;-1;7;False;-1;1;False;-1;1;False;-1;1;False;-1;True;True;2;False;-1;True;3;False;-1;True;True;0;False;-1;0;False;-1;True;2;RenderType=Transparent=RenderType;=;True;2;0;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;True;1;LightMode=ForwardBase;False;0;;0;0;Standard;1;Vertex Position,InvertActionOnDeselection;1;0;1;True;False;;False;0
+Node;AmplifyShaderEditor.SimpleAddOpNode;69;624.4419,198.7755;Inherit;False;2;2;0;COLOR;0,0,0,0;False;1;COLOR;0,0,0,0;False;1;COLOR;0
+Node;AmplifyShaderEditor.RegisterLocalVarNode;52;547.4144,848.6642;Inherit;False;PortalMask;-1;True;1;0;FLOAT;0;False;1;FLOAT;0
+Node;AmplifyShaderEditor.ComponentMaskNode;55;771.7305,195.9842;Inherit;False;True;True;True;False;1;0;COLOR;0,0,0,0;False;1;FLOAT3;0
+Node;AmplifyShaderEditor.GetLocalVarNode;54;781.1241,392.1336;Inherit;False;52;PortalMask;1;0;OBJECT;;False;1;FLOAT;0
+Node;AmplifyShaderEditor.DynamicAppendNode;56;969.3715,214.7516;Inherit;False;FLOAT4;4;0;FLOAT3;0,0,0;False;1;FLOAT;0;False;2;FLOAT;0;False;3;FLOAT;0;False;1;FLOAT4;0
+Node;AmplifyShaderEditor.TemplateMultiPassMasterNode;0;1133.148,216.092;Float;False;True;-1;2;ASEMaterialInspector;100;1;SH_SpacePortal;0770190933193b94aaa3065e307002fa;True;Unlit;0;0;Unlit;2;True;True;2;5;False;-1;10;False;-1;0;1;False;-1;0;False;-1;True;0;False;-1;0;False;-1;False;False;False;False;False;False;False;False;False;True;0;False;-1;True;True;2;False;-1;False;True;True;True;True;True;0;False;-1;False;False;False;False;False;False;False;True;False;255;False;-1;255;False;-1;255;False;-1;7;False;-1;1;False;-1;1;False;-1;1;False;-1;7;False;-1;1;False;-1;1;False;-1;1;False;-1;True;True;2;False;-1;True;3;False;-1;True;True;0;False;-1;0;False;-1;True;2;RenderType=Transparent=RenderType;=;True;2;0;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;True;1;LightMode=ForwardBase;False;0;;0;0;Standard;1;Vertex Position,InvertActionOnDeselection;1;0;1;True;False;;False;0
 WireConnection;31;0;29;0
 WireConnection;32;0;31;0
 WireConnection;30;0;29;0
@@ -254,37 +277,49 @@ WireConnection;12;1;11;0
 WireConnection;39;0;38;0
 WireConnection;13;0;12;0
 WireConnection;40;0;39;0
+WireConnection;6;0;5;0
+WireConnection;7;0;6;0
 WireConnection;41;0;40;0
 WireConnection;28;0;26;0
 WireConnection;43;0;41;0
 WireConnection;43;1;42;0
 WireConnection;25;0;23;0
 WireConnection;25;1;24;0
-WireConnection;6;0;5;0
 WireConnection;27;0;43;0
 WireConnection;27;2;25;0
 WireConnection;27;1;28;0
+WireConnection;64;0;63;0
+WireConnection;64;1;59;0
+WireConnection;62;0;61;0
+WireConnection;62;1;58;0
+WireConnection;65;0;62;0
+WireConnection;65;1;64;0
 WireConnection;16;1;27;0
-WireConnection;7;0;6;0
-WireConnection;46;0;2;0
-WireConnection;46;1;45;0
 WireConnection;19;0;16;0
 WireConnection;19;1;18;0
-WireConnection;47;0;46;0
+WireConnection;57;1;65;0
+WireConnection;46;0;2;0
+WireConnection;46;1;45;0
 WireConnection;20;0;19;0
+WireConnection;4;0;8;0
+WireConnection;4;1;3;0
+WireConnection;47;0;46;0
+WireConnection;66;0;57;0
+WireConnection;66;1;60;0
+WireConnection;1;1;4;0
+WireConnection;67;0;66;0
 WireConnection;50;0;47;0
 WireConnection;50;1;48;0
 WireConnection;50;2;49;0
-WireConnection;4;0;8;0
-WireConnection;4;1;3;0
-WireConnection;1;1;4;0
 WireConnection;51;0;50;0
-WireConnection;52;0;51;0
 WireConnection;21;0;1;0
 WireConnection;21;1;22;0
-WireConnection;55;0;21;0
+WireConnection;69;0;21;0
+WireConnection;69;1;70;0
+WireConnection;52;0;51;0
+WireConnection;55;0;69;0
 WireConnection;56;0;55;0
 WireConnection;56;3;54;0
 WireConnection;0;0;56;0
 ASEEND*/
-//CHKSM=BAD83B43DB95644B07BDAB403A227C520449D4D8
+//CHKSM=A7CDBBA3AE8B2CF831AD47623A55DE6A6B999874
